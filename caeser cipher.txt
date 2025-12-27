@@ -1,0 +1,59 @@
+#This is a caeser cipher program , the user will input some text and the program turns it into a caeser cipher
+
+
+key = 3
+letters = "abcdefghijklmnopqrstuvwxyz"
+num_letters = len(letters)
+
+
+def encrypt(plaintext, key):
+    ciphertext = ""
+    for letter in plaintext:
+        letter = letter.lower()
+        index = letters.find(letter)
+
+        if index == -1:
+            ciphertext += letter
+        else:
+            new_index = index + key
+            if new_index >= num_letters:
+                new_index -= num_letters
+            ciphertext += letters[new_index]
+
+    return ciphertext
+
+
+def decrypt(ciphertext, key):
+    plaintext = ""
+    for letter in ciphertext:
+        letter = letter.lower()
+        index = letters.find(letter)
+
+        if index == -1:
+            plaintext += letter
+        else:
+            new_index = index - key
+            if new_index < 0:
+                new_index += num_letters
+            plaintext += letters[new_index]
+
+    return plaintext
+
+
+print("This is a Caesar Cipher program!")
+inp = input("Would you like to encrypt or decrypt your message, e or d: ")
+
+if inp == "e":
+    print("Encryption mode selected")
+    text = input("Enter your text: ")
+    ciphertext = encrypt(text, key)
+    print(f"Cipher Text: {ciphertext}")
+
+elif inp == "d":
+    print("Decryption mode selected")
+    text = input("Enter your text: ")
+    plaintext = decrypt(text, key)
+    print(f"Plain Text: {plaintext}")
+
+else:
+    print("Invalid option selected.")
